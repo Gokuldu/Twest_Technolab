@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twest Technolab | Digital Innovation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0b0b0b;
+    --text: #f5f5f0;
+    --muted: #999;
+    --accent: #c8ff43;
+    --line: #292929;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+::selection { background: var(--accent); color: #000; }
+
+/* MOVING BACKGROUND */
+.bg-anim {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-anim canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.grid {
+    position: absolute;
+    inset: -60px;
+    background-image:
+        linear-gradient(#ffffff0a 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 6s linear infinite;
+}
+
+@keyframes gridMove {
+    to { transform: translate(60px, 60px); }
+}
+
+.blob {
+    position: absolute;
+    width: 55vmax;
+    height: 55vmax;
+    border-radius: 50%;
+    opacity: .18;
+    animation: float 18s ease-in-out infinite alternate;
+}
+
+.b1 { background: radial-gradient(circle, #c8ff43, transparent 65%); top: -20%; left: -15%; }
+.b2 { background: radial-gradient(circle, #00d9a0, transparent 65%); right: -20%; top: 30%; animation-delay: -6s; }
+.b3 { background: radial-gradient(circle, #5b5bff, transparent 65%); bottom: -30%; left: 20%; animation-delay: -12s; }
+
+@keyframes float {
+    50%  { transform: translate(18vw, 12vh) scale(1.2); }
+    100% { transform: translate(-10vw, -10vh) scale(.85); }
+}
+
+/* SCROLL PROGRESS */
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 1000;
+}
+
+/* NAVBAR */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(11, 11, 11, .85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #222;
+}
+
+.navbar {
+    width: 90%;
+    max-width: 1300px;
+    height: 85px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo { font-size: 20px; font-weight: 800; letter-spacing: -1px; }
+.logo span { color: var(--accent); }
+
+.nav-links { display: flex; gap: 35px; }
+
+.nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #aaa;
+    transition: .3s;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-btn {
+    border: 1px solid var(--accent);
+    padding: 12px 18px;
+    color: var(--accent) !important;
+}
+
+.nav-btn:hover { background: var(--accent); color: #000 !important; }
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: 1px solid #333;
+    color: var(--text);
+    padding: 9px 13px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    padding: 160px 5% 80px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 1300px;
+    width: 100%;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    font-family: 'DM Mono', monospace;
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    animation: fadeUp 1s ease both;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 11vw, 150px);
+    font-weight: 800;
+    line-height: .87;
+    letter-spacing: -9px;
+    text-transform: uppercase;
+}
+
+.hero h1 span { display: block; animation: fadeUp 1s ease both; }
+.hero h1 span:nth-child(2) { animation-delay: .15s; }
+.hero h1 span:nth-child(3) { animation-delay: .3s; }
+
+.outline { color: transparent; -webkit-text-stroke: 1px white; }
+.green { color: var(--accent); }
+
+.hero-description {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-top: 50px;
+    max-width: 1000px;
+}
+
+.hero-description p {
+    color: var(--muted);
+    max-width: 450px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hero-buttons { display: flex; gap: 15px; }
+
+.btn {
+    padding: 15px 22px;
+    border: 1px solid #333;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.btn-primary { background: var(--accent); color: #000; border-color: var(--accent); }
+.btn:hover { transform: translateY(-5px); border-color: var(--accent); }
+
+.circle {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    right: -150px;
+    top: 20%;
+    border: 1px solid #222;
+    border-radius: 50%;
+    box-shadow: 0 0 0 70px #ffffff03, 0 0 0 140px #ffffff02;
+}
+
+/* MARQUEE */
+.marquee {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 22px 0;
+    overflow: hidden;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 25s linear infinite;
+}
+
+.marquee span {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 0 35px;
+    white-space: nowrap;
+    color: #aaa;
+}
+
+.marquee b { color: var(--accent); }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* GENERAL SECTION */
+section:not(.hero) { position: relative; }
+.section { padding: 120px 5%; }
+.container { max-width: 1300px; margin: auto; }
+
+.section-label {
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: clamp(45px, 7vw, 90px);
+    line-height: .95;
+    letter-spacing: -6px;
+    text-transform: uppercase;
+    margin: 20px 0 60px;
+}
+
+/* SERVICES */
+.services { border-bottom: 1px solid var(--line); }
+
+.service-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 180px 40px;
+    align-items: center;
+    gap: 25px;
+    padding: 30px 10px;
+    border-top: 1px solid var(--line);
+}
+
+.service-item:hover { background: #151515; padding-left: 25px; padding-right: 25px; }
+
+.service-number { color: var(--accent); font-family: 'DM Mono', monospace; font-size: 12px; }
+
+.service-item h3 {
+    font-size: clamp(22px, 4vw, 40px);
+    letter-spacing: -2px;
+    transition: .3s;
+}
+
+.service-item:hover h3 { color: var(--accent); }
+.service-type { color: #777; font-family: 'DM Mono', monospace; font-size: 10px; }
+.service-arrow { font-size: 25px; transition: .3s; }
+.service-item:hover .service-arrow { color: var(--accent); transform: translate(5px, -5px); }
+
+/* ABOUT */
+.about { background: rgba(17, 17, 17, .65); border-bottom: 1px solid var(--line); }
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-heading {
+    font-size: clamp(35px, 6vw, 75px);
+    line-height: 1.05;
+    letter-spacing: -5px;
+}
+
+.about-heading span { color: var(--accent); }
+.about-text { color: var(--muted); font-size: 14px; line-height: 1.9; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.stat { border-top: 1px solid #333; padding-top: 15px; }
+.stat h3 { color: var(--accent); font-size: 30px; }
+.stat p { color: #777; font-family: 'DM Mono', monospace; font-size: 10px; margin-top: 5px; }
+
+/* PROCESS */
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--line);
+}
+
+.process-card {
+    padding: 30px 22px;
+    min-height: 230px;
+    border-right: 1px solid var(--line);
+}
+
+.process-card:last-child { border-right: none; }
+.process-card:hover { background: #151515; }
+.process-card span { color: var(--accent); font-family: 'DM Mono', monospace; font-size: 12px; }
+.process-card h3 { font-size: 22px; margin: 35px 0 15px; }
+.process-card p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+/* CONTACT */
+.contact {
+    padding: 120px 5%;
+    background: var(--accent);
+    color: #111;
+    overflow: hidden;
+}
+
+.contact .section-label { color: #333; }
+
+.contact h2 {
+    font-size: clamp(55px, 10vw, 140px);
+    letter-spacing: -9px;
+    line-height: .9;
+    margin: 25px 0 40px;
+    text-transform: uppercase;
+}
+
+.contact h2 span { display: block; color: transparent; -webkit-text-stroke: 1px #111; }
+
+.contact-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.contact-bottom p { font-size: 14px; max-width: 400px; line-height: 1.8; }
+
+.contact-btn {
+    border: 1px solid #111;
+    padding: 15px 22px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.contact-btn:hover { background: #111; color: var(--accent); }
+
+/* FOOTER */
+footer {
+    padding: 30px 5%;
+    border-top: 1px solid #333;
+    background: rgba(11, 11, 11, .7);
+}
+
+.footer-inner {
+    max-width: 1300px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+
+.footer-logo { font-size: 18px; font-weight: 800; }
+.footer-logo span { color: var(--accent); }
+footer p { font-family: 'DM Mono', monospace; font-size: 10px; color: #777; }
+
+/* REVEAL ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+.service-item.reveal,
+.process-card.reveal {
+    transition: opacity .8s, transform .8s, background .3s, padding .3s;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .hero h1 { letter-spacing: -5px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-card:nth-child(2) { border-right: none; }
+    .process-card:nth-child(1),
+    .process-card:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .service-item { grid-template-columns: 45px 1fr 35px; }
+    .service-type { display: none; }
+}
+
+@media (max-width: 600px) {
+    .navbar { height: 70px; position: relative; }
+    .menu-btn { display: block; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 22px;
+        padding: 24px;
+        background: var(--bg);
+        border: 1px solid #222;
+    }
+
+    .nav-links.open { display: flex; }
+    .hero { padding-top: 140px; }
+    .hero h1 { font-size: 17vw; letter-spacing: -4px; }
+    .hero-description { flex-direction: column; align-items: flex-start; }
+    .hero-buttons { flex-wrap: wrap; }
+    .section { padding: 80px 5%; }
+    .section-title { letter-spacing: -3px; }
+    .service-item h3 { font-size: 23px; letter-spacing: -1px; }
+    .process-grid { grid-template-columns: 1fr; }
+    .process-card { border-right: none; border-bottom: 1px solid var(--line); }
+    .process-card:last-child { border-bottom: none; }
+    .contact h2 { letter-spacing: -4px; }
+    .contact-bottom,
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-anim" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <canvas id="particles"></canvas>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">TWEST <span>TECHNOLAB.</span></a>
+        <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#process">Process</a>
+            <a href="#contact" class="nav-btn">Let's Talk ↗</a>
+        </div>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="circle"></div>
+    <div class="hero-content">
+        <div class="hero-label">✳ DIGITAL INNOVATION STUDIO</div>
+        <h1>
+            <span>We Build</span>
+            <span class="outline">Digital</span>
+            <span class="green">Futures.</span>
+        </h1>
+        <div class="hero-description">
+            <p>
+                Twest Technolab transforms ideas into powerful digital experiences.
+                We design, develop, and build technology that moves businesses forward.
+            </p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">Explore Services ↗</a>
+                <a href="#contact" class="btn">Start A Project ↗</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="marquee">
+    <div class="marquee-track">
+        <span>WEB DEVELOPMENT <b>✳</b></span>
+        <span>UI / UX DESIGN <b>✳</b></span>
+        <span>SOFTWARE SOLUTIONS <b>✳</b></span>
+        <span>AI TECHNOLOGY <b>✳</b></span>
+        <span>BRAND IDENTITY <b>✳</b></span>
+        <span>WEB DEVELOPMENT <b>✳</b></span>
+        <span>UI / UX DESIGN <b>✳</b></span>
+        <span>SOFTWARE SOLUTIONS <b>✳</b></span>
+        <span>AI TECHNOLOGY <b>✳</b></span>
+        <span>BRAND IDENTITY <b>✳</b></span>
+    </div>
+</div>
+
+<section class="section services" id="services">
+    <div class="container">
+        <div class="section-label reveal">01 / WHAT WE DO</div>
+        <h2 class="section-title reveal">Our<br>Capabilities.</h2>
+
+        <div class="service-item reveal">
+            <span class="service-number">01</span>
+            <h3>Web Development</h3>
+            <span class="service-type">DIGITAL EXPERIENCES</span>
+            <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-item reveal">
+            <span class="service-number">02</span>
+            <h3>UI / UX Design</h3>
+            <span class="service-type">DESIGN SYSTEMS</span>
+            <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-item reveal">
+            <span class="service-number">03</span>
+            <h3>Software Development</h3>
+            <span class="service-type">CUSTOM SOLUTIONS</span>
+            <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-item reveal">
+            <span class="service-number">04</span>
+            <h3>AI &amp; Automation</h3>
+            <span class="service-type">SMART TECHNOLOGY</span>
+            <span class="service-arrow">↗</span>
+        </div>
+        <div class="service-item reveal">
+            <span class="service-number">05</span>
+            <h3>Brand Identity</h3>
+            <span class="service-type">CREATIVE STRATEGY</span>
+            <span class="service-arrow">↗</span>
+        </div>
+    </div>
+</section>
+
+<section class="section about" id="about">
+    <div class="container about-grid">
+        <div class="reveal">
+            <div class="section-label">02 / WHO WE ARE</div>
+            <h2 class="about-heading">Ideas into<br><span>Impact.</span></h2>
+        </div>
+        <div class="about-text reveal">
+            <p>
+                We are Twest Technolab — a digital technology company focused on
+                building meaningful, creative, and future-ready solutions.
+            </p>
+            <p>
+                We combine strategy, design, and technology to create digital
+                products that help brands stand out and businesses grow.
+            </p>
+            <div class="stats">
+                <div class="stat"><h3>01</h3><p>Creative Thinking</p></div>
+                <div class="stat"><h3>02</h3><p>Smart Solutions</p></div>
+                <div class="stat"><h3>03</h3><p>Future Focus</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="process">
+    <div class="container">
+        <div class="section-label reveal">03 / HOW WE WORK</div>
+        <h2 class="section-title reveal">From Idea<br>To Reality.</h2>
+        <div class="process-grid">
+            <div class="process-card reveal">
+                <span>STEP 01</span>
+                <h3>Discover</h3>
+                <p>We understand your vision, goals, and business requirements.</p>
+            </div>
+            <div class="process-card reveal">
+                <span>STEP 02</span>
+                <h3>Design</h3>
+                <p>We create innovative concepts and meaningful user experiences.</p>
+            </div>
+            <div class="process-card reveal">
+                <span>STEP 03</span>
+                <h3>Develop</h3>
+                <p>We transform designs into functional digital solutions.</p>
+            </div>
+            <div class="process-card reveal">
+                <span>STEP 04</span>
+                <h3>Deliver</h3>
+                <p>We launch, optimize, and support your digital product.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-label">04 / HAVE A PROJECT?</div>
+        <h2 class="reveal">Let's Make<br><span>It Happen.</span></h2>
+        <div class="contact-bottom">
+            <p>
+                Have an idea? Let's turn your vision into a powerful digital experience.
+                Get in touch with Twest Technolab.
+            </p>
+            <a href="mailto:hello@twesttechnolab.com" class="contact-btn">Start A Conversation ↗</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-logo">TWEST <span>TECHNOLAB.</span></div>
+        <p>© 2026 TWEST TECHNOLAB. ALL RIGHTS RESERVED.</p>
+        <p>DESIGNED FOR THE FUTURE ↗</p>
+    </div>
+</footer>
+
+<script>
+// SCROLL PROGRESS
+window.addEventListener("scroll", () => {
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById("progress").style.width = (window.scrollY / height) * 100 + "%";
+});
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+// MOBILE MENU
+const menuBtn = document.querySelector(".menu-btn");
+const navLinks = document.querySelector(".nav-links");
+
+menuBtn.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+});
+
+navLinks.addEventListener("click", e => {
+    if (e.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+    }
+});
+
+// PARTICLE BACKGROUND
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mouse = { x: -999, y: -999 };
+let dots = [];
+
+function setup() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const count = Math.min(110, Math.floor(canvas.width * canvas.height / 13000));
+    dots = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - .5) * .7,
+        vy: (Math.random() - .5) * .7
+    }));
+}
+
+function line(a, b, max) {
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (d > max) return;
+    ctx.strokeStyle = `rgba(200, 255, 67, ${(1 - d / max) * .35})`;
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    dots.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.fillStyle = "#c8ff43";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let j = i + 1; j < dots.length; j++) line(p, dots[j], 120);
+        line(p, mouse, 180);
+    });
+    if (!still) requestAnimationFrame(draw);
+}
+
+window.addEventListener("resize", () => { setup(); if (still) draw(); });
+window.addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+document.addEventListener("mouseleave", () => { mouse.x = mouse.y = -999; });
+
+setup();
+draw();
+</script>
+
+</body>
+</html>

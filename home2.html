@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twest Technolab | Digital Innovation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0b0b0b;
+    --text: #f5f5f0;
+    --muted: #999;
+    --accent: #c8ff43;
+    --line: #292929;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+::selection {
+    background: var(--accent);
+    color: #000;
+}
+
+/* SCROLL PROGRESS */
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--accent);
+    width: 0%;
+    z-index: 1000;
+}
+
+/* NAVBAR */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(11, 11, 11, 0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #222;
+}
+
+.navbar {
+    width: 90%;
+    max-width: 1300px;
+    height: 85px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #aaa;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-btn {
+    border: 1px solid var(--accent);
+    padding: 12px 18px;
+    color: var(--accent) !important;
+}
+
+.nav-btn:hover {
+    background: var(--accent);
+    color: #000 !important;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    padding: 160px 5% 80px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 1300px;
+    width: 100%;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    font-family: 'DM Mono', monospace;
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    animation: fadeUp 1s ease forwards;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 11vw, 150px);
+    font-weight: 800;
+    line-height: 0.87;
+    letter-spacing: -9px;
+    text-transform: uppercase;
+}
+
+.hero h1 span {
+    display: block;
+    animation: fadeUp 1s ease forwards;
+}
+
+.outline {
+    color: transparent;
+    -webkit-text-stroke: 1px white;
+}
+
+.green {
+    color: var(--accent);
+}
+
+.hero-description {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-top: 50px;
+    max-width: 1000px;
+}
+
+.hero-description p {
+    color: var(--muted);
+    max-width: 450px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 15px 22px;
+    border: 1px solid #333;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+/* BACKGROUND CIRCLE */
+
+.circle {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    right: -150px;
+    top: 20%;
+    border: 1px solid #222;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 70px #ffffff03,
+        0 0 0 140px #ffffff02;
+}
+
+/* MARQUEE */
+
+.marquee {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 22px 0;
+    overflow: hidden;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 25s linear infinite;
+}
+
+.marquee span {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 0 35px;
+    white-space: nowrap;
+    color: #aaa;
+}
+
+.marquee b {
+    color: var(--accent);
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* GENERAL SECTION */
+
+section:not(.hero) {
+    position: relative;
+}
+
+.section {
+    padding: 120px 5%;
+}
+
+.container {
+    max-width: 1300px;
+    margin: auto;
+}
+
+.section-label {
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: clamp(45px, 7vw, 90px);
+    line-height: 0.95;
+    letter-spacing: -6px;
+    text-transform: uppercase;
+    margin-top: 20px;
+    margin-bottom: 60px;
+}
+
+/* SERVICES */
+
+.services {
+    border-bottom: 1px solid var(--line);
+}
+
+.service-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 180px 40px;
+    align-items: center;
+    gap: 25px;
+    padding: 30px 10px;
+    border-top: 1px solid var(--line);
+    transition: 0.3s;
+}
+
+.service-item:hover {
+    background: #151515;
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+.service-number {
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+}
+
+.service-item h3 {
+    font-size: clamp(22px, 4vw, 40px);
+    letter-spacing: -2px;
+    transition: 0.3s;
+}
+
+.service-item:hover h3 {
+    color: var(--accent);
+}
+
+.service-type {
+    color: #777;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+}
+
+.service-arrow {
+    font-size: 25px;
+    transition: 0.3s;
+}
+
+.service-item:hover .service-arrow {
+    color: var(--accent);
+    transform: translate(5px, -5px);
+}
+
+/* ABOUT */
+
+.about {
+    background: #111;
+    border-bottom: 1px solid var(--line);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-heading {
+    font-size: clamp(35px, 6vw, 75px);
+    line-height: 1.05;
+    letter-spacing: -5px;
+}
+
+.about-heading span {
+    color: var(--accent);
+}
+
+.about-text {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.stat {
+    border-top: 1px solid #333;
+    padding-top: 15px;
+}
+
+.stat h3 {
+    color: var(--accent);
+    font-size: 30px;
+}
+
+.stat p {
+    color: #777;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* PROCESS */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--line);
+}
+
+.process-card {
+    padding: 30px 22px;
+    min-height: 230px;
+    border-right: 1px solid var(--line);
+    transition: 0.3s;
+}
+
+.process-card:last-child {
+    border-right: none;
+}
+
+.process-card:hover {
+    background: #151515;
+}
+
+.process-card span {
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+}
+
+.process-card h3 {
+    font-size: 22px;
+    margin: 35px 0 15px;
+}
+
+.process-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+    padding: 120px 5%;
+    background: var(--accent);
+    color: #111;
+    overflow: hidden;
+}
+
+.contact .section-label {
+    color: #333;
+}
+
+.contact h2 {
+    font-size: clamp(55px, 10vw, 140px);
+    letter-spacing: -9px;
+    line-height: 0.9;
+    margin: 25px 0 40px;
+    text-transform: uppercase;
+}
+
+.contact h2 span {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 1px #111;
+}
+
+.contact-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.contact-bottom p {
+    font-size: 14px;
+    max-width: 400px;
+    line-height: 1.8;
+}
+
+.contact-btn {
+    border: 1px solid #111;
+    padding: 15px 22px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: #111;
+    color: var(--accent);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 5%;
+    border-top: 1px solid #333;
+    background: #0b0b0b;
+}
+
+.footer-inner {
+    max-width: 1300px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+
+.footer-logo {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.footer-logo span {
+    color: var(--accent);
+}
+
+footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #777;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .hero h1 {
+        letter-spacing: -5px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .process-card:nth-child(2) {
+        border-right: none;
+    }
+
+    .process-card:nth-child(1),
+    .process-card:nth-child(2) {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .service-item {
+        grid-template-columns: 45px 1fr 35px;
+    }
+
+    .service-type {
+        display: none;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        height: 70px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a:not(.nav-btn) {
+        display: none;
+    }
+
+    .hero {
+        padding-top: 140px;
+    }
+
+    .hero h1 {
+        font-size: 17vw;
+        letter-spacing: -4px;
+    }
+
+    .hero-description {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+    }
+
+    .section {
+        padding: 80px 5%;
+    }
+
+    .section-title {
+        letter-spacing: -3px;
+    }
+
+    .service-item h3 {
+        font-size: 23px;
+        letter-spacing: -1px;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .process-card {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .process-card:last-child {
+        border-bottom: none;
+    }
+
+    .contact h2 {
+        letter-spacing: -4px;
+    }
+
+    .contact-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">TWEST <span>TECHNOLAB.</span></a>
+
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#process">Process</a>
+            <a href="#contact" class="nav-btn">Let's Talk ↗</a>
+        </div>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+    <div class="circle"></div>
+
+    <div class="hero-content">
+        <div class="hero-label">✳ DIGITAL INNOVATION STUDIO</div>
+
+        <h1>
+            <span>We Build</span>
+            <span class="outline">Digital</span>
+            <span class="green">Futures.</span>
+        </h1>
+
+        <div class="hero-description">
+            <p>
+                Twest Technolab transforms ideas into powerful digital experiences.
+                We design, develop, and build technology that moves businesses forward.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">Explore Services ↗</a>
+                <a href="#contact" class="btn">Start A Project ↗</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+
+<div class="marquee">
+    <div class="marquee-track">
+        <span>WEB DEVELOPMENT <b>✳</b></span>
+        <span>UI / UX DESIGN <b>✳</b></span>
+        <span>SOFTWARE SOLUTIONS <b>✳</b></span>
+        <span>AI TECHNOLOGY <b>✳</b></span>
+        <span>BRAND IDENTITY <b>✳</b></span>
+
+        <span>WEB DEVELOPMENT <b>✳</b></span>
+        <span>UI / UX DESIGN <b>✳</b></span>
+        <span>SOFTWARE SOLUTIONS <b>✳</b></span>
+        <span>AI TECHNOLOGY <b>✳</b></span>
+        <span>BRAND IDENTITY <b>✳</b></span>
+    </div>
+</div>
+
+<!-- SERVICES -->
+
+<section class="section services" id="services">
+    <div class="container">
+
+        <div class="section-label reveal">01 / WHAT WE DO</div>
+
+        <h2 class="section-title reveal">
+            Our<br>Capabilities.
+        </h2>
+
+        <div class="service-item reveal">
+            <span class="service-number">01</span>
+            <h3>Web Development</h3>
+            <span class="service-type">DIGITAL EXPERIENCES</span>
+            <span class="service-arrow">↗</span>
+        </div>
+
+        <div class="service-item reveal">
+            <span class="service-number">02</span>
+            <h3>UI / UX Design</h3>
+            <span class="service-type">DESIGN SYSTEMS</span>
+            <span class="service-arrow">↗</span>
+        </div>
+
+        <div class="service-item reveal">
+            <span class="service-number">03</span>
+            <h3>Software Development</h3>
+            <span class="service-type">CUSTOM SOLUTIONS</span>
+            <span class="service-arrow">↗</span>
+        </div>
+
+        <div class="service-item reveal">
+            <span class="service-number">04</span>
+            <h3>AI & Automation</h3>
+            <span class="service-type">SMART TECHNOLOGY</span>
+            <span class="service-arrow">↗</span>
+        </div>
+
+        <div class="service-item reveal">
+            <span class="service-number">05</span>
+            <h3>Brand Identity</h3>
+            <span class="service-type">CREATIVE STRATEGY</span>
+            <span class="service-arrow">↗</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+    <div class="container about-grid">
+
+        <div class="reveal">
+            <div class="section-label">02 / WHO WE ARE</div>
+
+            <h2 class="about-heading">
+                Ideas into<br>
+                <span>Impact.</span>
+            </h2>
+        </div>
+
+        <div class="about-text reveal">
+            <p>
+                We are Twest Technolab — a digital technology company focused on
+                building meaningful, creative, and future-ready solutions.
+            </p>
+
+            <p>
+                We combine strategy, design, and technology to create digital
+                products that help brands stand out and businesses grow.
+            </p>
+
+            <div class="stats">
+                <div class="stat">
+                    <h3>01</h3>
+                    <p>Creative Thinking</p>
+                </div>
+
+                <div class="stat">
+                    <h3>02</h3>
+                    <p>Smart Solutions</p>
+                </div>
+
+                <div class="stat">
+                    <h3>03</h3>
+                    <p>Future Focus</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="section" id="process">
+    <div class="container">
+
+        <div class="section-label reveal">03 / HOW WE WORK</div>
+
+        <h2 class="section-title reveal">
+            From Idea<br>To Reality.
+        </h2>
+
+        <div class="process-grid">
+
+            <div class="process-card reveal">
+                <span>STEP 01</span>
+                <h3>Discover</h3>
+                <p>We understand your vision, goals, and business requirements.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <span>STEP 02</span>
+                <h3>Design</h3>
+                <p>We create innovative concepts and meaningful user experiences.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <span>STEP 03</span>
+                <h3>Develop</h3>
+                <p>We transform designs into functional digital solutions.</p>
+            </div>
+
+            <div class="process-card reveal">
+                <span>STEP 04</span>
+                <h3>Deliver</h3>
+                <p>We launch, optimize, and support your digital product.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <div class="container">
+
+        <div class="section-label">04 / HAVE A PROJECT?</div>
+
+        <h2 class="reveal">
+            Let's Make<br>
+            <span>It Happen.</span>
+        </h2>
+
+        <div class="contact-bottom">
+            <p>
+                Have an idea? Let's turn your vision into a powerful digital experience.
+                Get in touch with Twest Technolab.
+            </p>
+
+            <a href="mailto:hello@twesttechnolab.com" class="contact-btn">
+                Start A Conversation ↗
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-logo">TWEST <span>TECHNOLAB.</span></div>
+
+        <p>© 2026 TWEST TECHNOLAB. ALL RIGHTS RESERVED.</p>
+
+        <p>DESIGNED FOR THE FUTURE ↗</p>
+    </div>
+</footer>
+
+<script>
+
+// SCROLL PROGRESS
+
+window.addEventListener("scroll", function () {
+    const scrollTop = window.scrollY;
+    const documentHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = (scrollTop / documentHeight) * 100;
+
+    document.getElementById("progress").style.width = progress + "%";
+});
+
+// SCROLL REVEAL ANIMATION
+
+const reveals = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver(
+    function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+reveals.forEach(function (element) {
+    observer.observe(element);
+});
+
+// HERO ANIMATION
+
+window.addEventListener("load", function () {
+    document.querySelector(".hero-content").style.opacity = "1";
+});
+
+</script>
+
+</body>
+</html>

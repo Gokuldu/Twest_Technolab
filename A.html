@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twest Technolab | Web, App &amp; Digital Solutions</title>
+  <meta name="description" content="Twest Technolab creates websites, apps, and 3D-powered digital solutions that help businesses grow." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1f4d'/%3E%3Cstop offset='100%25' stop-color='%231677ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='8' width='144' height='144' rx='30' fill='url(%23g)'/%3E%3Crect x='42' y='44' width='76' height='18' rx='7' fill='%23ffffff'/%3E%3Crect x='70' y='48' width='20' height='70' rx='7' fill='%23ffffff'/%3E%3Ccircle cx='108' cy='104' r='10' fill='%23afdcff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --navy: #0b1f4d;
+      --blue: #1677ff;
+      --soft: #eef5ff;
+      --border: #dbe8ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      color: var(--navy);
+      background: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    #bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: auto;
+      padding-inline: 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(219, 232, 255, 0.8);
+      z-index: 50;
+    }
+
+    .header-inner {
+      height: 74px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .brand strong {
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .brand img {
+      height: 38px;
+      width: 38px;
+      object-fit: contain;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: color 0.25s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--blue);
+    }
+
+    .main-nav .nav-cta {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .main-nav .nav-cta:hover {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+    }
+
+    /* Hero with 3D Stage */
+    .hero {
+      min-height: 100vh;
+      padding: 115px 24px 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+    }
+
+    .hero-stage {
+      max-width: 820px;
+      width: 100%;
+      padding: 48px 36px;
+      text-align: center;
+      border-radius: 28px;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.72) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(219, 232, 255, 0.9);
+      box-shadow: 0 24px 60px rgba(11, 31, 77, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--blue);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      transform: translateZ(20px);
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 5.8vw, 4.1rem);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      transform: translateZ(34px);
+    }
+
+    h1 span {
+      color: var(--blue);
+    }
+
+    .hero-copy {
+      max-width: 590px;
+      margin: 20px auto 32px;
+      font-size: 1.1rem;
+      color: #3a4c74;
+      transform: translateZ(18px);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      transform: translateZ(26px);
+    }
+
+    /* Sections */
+    .section {
+      padding: 90px 0;
+      scroll-margin-top: 74px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.35rem);
+      text-align: center;
+      margin-bottom: 34px;
+      letter-spacing: -0.02em;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 13px 32px;
+      border: 2px solid transparent;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s ease,
+        border-color 0.28s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(22, 119, 255, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px rgba(22, 119, 255, 0.38);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* 3D Depth Cards with Specular Glare */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      perspective: 1100px;
+    }
+
+    .process-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px 26px;
+      text-align: center;
+      box-shadow: 0 10px 32px rgba(11, 31, 77, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+      will-change: transform;
+    }
+
+    .card:hover {
+      border-color: rgba(22, 119, 255, 0.55);
+      box-shadow: 0 24px 50px rgba(22, 119, 255, 0.22);
+    }
+
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        circle 220px at var(--mx, 50%) var(--my, 50%),
+        rgba(22, 119, 255, 0.14),
+        transparent 70%
+      );
+    }
+
+    .card:hover .card-glare {
+      opacity: 1;
+    }
+
+    .depth-1 {
+      transform: translateZ(16px);
+    }
+
+    .depth-2 {
+      transform: translateZ(28px);
+    }
+
+    .icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #3f5278;
+      font-size: 0.95rem;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .avatar {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      color: #ffffff;
+      font-size: 1.9rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 24px rgba(22, 119, 255, 0.28);
+    }
+
+    /* About */
+    .about-card {
+      max-width: 860px;
+      margin: auto;
+      padding: 36px 32px;
+    }
+
+    .about {
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.06rem;
+    }
+
+    .about-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.65rem;
+      color: var(--blue);
+    }
+
+    .metric span {
+      font-size: 0.88rem;
+      color: #46587e;
+      font-weight: 600;
+    }
+
+    /* Contact */
+    .contact-card {
+      max-width: 620px;
+      margin: auto;
+      text-align: left;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #c9dbff;
+      border-radius: 12px;
+      font: inherit;
+      color: var(--navy);
+      background: #ffffff;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(22, 119, 255, 0.14);
+    }
+
+    .form-status {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--blue);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 30px 0;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-brand img {
+      height: 32px;
+      width: 32px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    footer p {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* 3D Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: perspective(1000px) rotateX(8deg) translateY(44px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: perspective(1000px) rotateX(0deg) translateY(0);
+    }
+
+    /* Mobile */
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .main-nav {
+        position: absolute;
+        top: 74px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px 24px 22px;
+        background: rgba(255, 255, 255, 0.97);
+        border-bottom: 1px solid var(--border);
+        display: none;
+      }
+
+      .main-nav.open {
+        display: flex;
+      }
+
+      .hero-stage {
+        padding: 34px 20px;
+      }
+
+      .about-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 68px 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- Fixed Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Twest Technolab Home">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1f4d'/%3E%3Cstop offset='100%25' stop-color='%231677ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='8' width='144' height='144' rx='30' fill='url(%23g)'/%3E%3Crect x='42' y='44' width='76' height='18' rx='7' fill='%23ffffff'/%3E%3Crect x='70' y='48' width='20' height='70' rx='7' fill='%23ffffff'/%3E%3Ccircle cx='108' cy='104' r='10' fill='%23afdcff'/%3E%3C/svg%3E"
+          alt="Twest Technolab Logo"
+        />
+        <span>Twest <strong>Technolab</strong></span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#team">Team</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-stage" id="heroStage">
+        <div class="hero-badge">Digital Innovation Studio • 6-Member Team</div>
+        <h1>We Build <span>Digital Ideas</span><br />Into Reality</h1>
+        <p class="hero-copy">
+          Twest Technolab creates websites, apps, and digital solutions that help businesses grow.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Get Started</a>
+          <a class="btn btn-outline" href="#services">Explore Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="section reveal">
+      <div class="container">
+        <h2>About Us</h2>
+        <div class="card about-card">
+          <div class="card-glare" aria-hidden="true"></div>
+          <p class="about">
+            We are a team of six who love technology and design. We work closely with each client,
+            understand the problem first, and build simple, fast, and reliable products.
+          </p>
+          <div class="about-metrics">
+            <div class="metric">
+              <strong>6</strong>
+              <span>Core Builders</span>
+            </div>
+            <div class="metric">
+              <strong>360°</strong>
+              <span>Web, App &amp; Cloud</span>
+            </div>
+            <div class="metric">
+              <strong>100%</strong>
+              <span>Client Focused</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section reveal">
+      <div class="container">
+        <h2>Our Services</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="icon depth-2">🌐</div>
+            <h3 class="depth-1">Web Development</h3>
+            <p class="depth-1">Responsive business websites, portals, and online stores.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="icon depth-2">📱</div>
+            <h3 class="depth-1">App Development</h3>
+            <p class="depth-1">Android and iOS apps that are smooth and easy to use.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="icon depth-2">🎨</div>
+            <h3 class="depth-1">UI/UX Design</h3>
+            <p class="depth-1">Clean interfaces designed around your users.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="icon depth-2">📈</div>
+            <h3 class="depth-1">Digital Marketing</h3>
+            <p class="depth-1">SEO and social media to bring you more customers.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="icon depth-2">☁️</div>
+            <h3 class="depth-1">Cloud Solutions</h3>
+            <p class="depth-1">Hosting, deployment, and secure data backup.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="icon depth-2">🛠️</div>
+            <h3 class="depth-1">Support</h3>
+            <p class="depth-1">Updates, fixes, and maintenance after launch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How We Work -->
+    <section id="process" class="section reveal">
+      <div class="container">
+        <h2>How We Work</h2>
+        <div class="grid process-grid">
+          <article class="card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="step-pill depth-2">01</span>
+            <h3 class="depth-1">1. Discover</h3>
+            <p class="depth-1">We learn your goals and needs.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="step-pill depth-2">02</span>
+            <h3 class="depth-1">2. Design</h3>
+            <p class="depth-1">We plan the layout and get your approval.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="step-pill depth-2">03</span>
+            <h3 class="depth-1">3. Develop</h3>
+            <p class="depth-1">We build and test the product.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-glare" aria-hidden="true"></div>
+            <span class="step-pill depth-2">04</span>
+            <h3 class="depth-1">4. Deliver</h3>
+            <p class="depth-1">We launch and support you.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="section reveal">
+      <div class="container">
+        <h2>Our Team</h2>
+        <div class="grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section reveal">
+      <div class="container">
+        <h2>Contact Us</h2>
+        <div class="card contact-card">
+          <div class="card-glare" aria-hidden="true"></div>
+          <form id="form">
+            <input id="name" type="text" placeholder="Your name" required />
+            <input id="email" type="email" placeholder="Your email" required />
+            <textarea id="msg" rows="5" placeholder="Tell us about your project" required></textarea>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="#home" class="footer-brand">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1f4d'/%3E%3Cstop offset='100%25' stop-color='%231677ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='8' width='144' height='144' rx='30' fill='url(%23g)'/%3E%3Crect x='42' y='44' width='76' height='18' rx='7' fill='%23ffffff'/%3E%3Crect x='70' y='48' width='20' height='70' rx='7' fill='%23ffffff'/%3E%3Ccircle cx='108' cy='104' r='10' fill='%23afdcff'/%3E%3C/svg%3E"
+          alt="Twest Technolab Logo"
+        />
+        <span>Twest Technolab</span>
+      </a>
+      <p>© <span id="year">2026</span> Twest Technolab. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    (function () {
+      const COMPANY_EMAIL = "hello@twesttechnolab.com";
+
+      // Footer year
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Mobile menu toggle
+      const menuToggle = document.getElementById("menuToggle");
+      const mainNav = document.getElementById("mainNav");
+      if (menuToggle && mainNav) {
+        menuToggle.addEventListener("click", () => {
+          const open = mainNav.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(open));
+        });
+
+        mainNav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            mainNav.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Team cards
+      const teamGrid = document.getElementById("teamGrid");
+      if (teamGrid) {
+        ["Gokul", "Anadhu", "Alsabith", "Anas", "Basil", "Adith"].forEach((name) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="avatar depth-2" aria-hidden="true">${name[0]}</div>
+            <h3 class="depth-1">${name}</h3>
+            <p class="depth-1">Team Member</p>
+          `;
+          teamGrid.appendChild(card);
+        });
+      }
+
+      // 3D Scroll reveal
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("show"));
+      }
+
+      // 3D Card Tilt + Dynamic Specular Glare + Hero Stage Parallax
+      const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (canHover) {
+        document.querySelectorAll(".card").forEach((card) => {
+          card.addEventListener("mousemove", (e) => {
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            const rx = -(py - 0.5) * 14;
+            const ry = (px - 0.5) * 14;
+
+            card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+            card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale3d(1.03, 1.03, 1.03)`;
+          });
+
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "";
+          });
+        });
+
+        const heroStage = document.getElementById("heroStage");
+        if (heroStage) {
+          document.addEventListener(
+            "pointermove",
+            (e) => {
+              if (window.scrollY > window.innerHeight * 0.8) return;
+              const x = e.clientX / window.innerWidth - 0.5;
+              const y = e.clientY / window.innerHeight - 0.5;
+              heroStage.style.transform = `rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+            },
+            { passive: true }
+          );
+        }
+      }
+
+      // Contact form -> opens visitor's email app
+      const form = document.getElementById("form");
+      const formStatus = document.getElementById("formStatus");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const visitorName = document.getElementById("name").value.trim();
+          const visitorEmail = document.getElementById("email").value.trim();
+          const message = document.getElementById("msg").value.trim();
+          const body = `${message}\n\nFrom: ${visitorName} (${visitorEmail})`;
+          if (formStatus) {
+            formStatus.textContent = "Opening your email app...";
+          }
+          window.location.href = `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(
+            `Website enquiry from ${visitorName}`
+          )}&body=${encodeURIComponent(body)}`;
+        });
+      }
+
+      // Next-Level Three.js 3D Background
+      const canvas = document.getElementById("bg");
+      if (canvas && window.THREE) {
+        try {
+          const scene = new THREE.Scene();
+          scene.fog = new THREE.FogExp2(0xffffff, 0.02);
+
+          const camera = new THREE.PerspectiveCamera(
+            58,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            120
+          );
+          camera.position.set(0, 0, 15);
+
+          const renderer = new THREE.WebGLRenderer({
+            canvas,
+            antialias: true,
+            alpha: true,
+            powerPreference: "high-performance",
+          });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+          const wire = (geo, color, opacity) =>
+            new THREE.Mesh(
+              geo,
+              new THREE.MeshBasicMaterial({
+                color,
+                wireframe: true,
+                transparent: true,
+                opacity,
+              })
+            );
+
+          // 1. Multi-layered 3D Tech Core + Gyroscope Rings
+          const coreGroup = new THREE.Group();
+          const outerGlobe = wire(new THREE.IcosahedronGeometry(5.2, 2), 0x1677ff, 0.17);
+          const innerCore = wire(new THREE.IcosahedronGeometry(3.1, 1), 0x0b1f4d, 0.14);
+
+          const ring1 = wire(new THREE.TorusGeometry(6.4, 0.05, 8, 72), 0x1677ff, 0.24);
+          ring1.rotation.x = Math.PI / 2.6;
+
+          const ring2 = wire(new THREE.TorusGeometry(7.3, 0.04, 8, 72), 0x0b1f4d, 0.18);
+          ring2.rotation.y = Math.PI / 3;
+          ring2.rotation.x = -Math.PI / 4;
+
+          coreGroup.add(outerGlobe, innerCore, ring1, ring2);
+          scene.add(coreGroup);
+
+          // 2. Orbiting Data Nodes + Dynamic Connecting Network Lines
+          const nodeCount = 34;
+          const nodes = [];
+          const nodeGroup = new THREE.Group();
+          const nodeGeo = new THREE.SphereGeometry(0.11, 10, 10);
+          const nodeMat = new THREE.MeshBasicMaterial({
+            color: 0x1677ff,
+            transparent: true,
+            opacity: 0.72,
+          });
+
+          for (let i = 0; i < nodeCount; i++) {
+            const mesh = new THREE.Mesh(nodeGeo, nodeMat);
+            const radius = 5.8 + Math.random() * 4.5;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            mesh.userData = {
+              radius,
+              theta,
+              phi,
+              speedTheta: (Math.random() - 0.5) * 0.35,
+              speedPhi: (Math.random() - 0.5) * 0.2,
+            };
+            nodes.push(mesh);
+            nodeGroup.add(mesh);
+          }
+
+          const maxLines = (nodeCount * (nodeCount - 1)) / 2;
+          const linePositions = new Float32Array(maxLines * 6);
+          const lineGeo = new THREE.BufferGeometry();
+          lineGeo.setAttribute(
+            "position",
+            new THREE.BufferAttribute(linePositions, 3)
+          );
+          const networkLines = new THREE.LineSegments(
+            lineGeo,
+            new THREE.LineBasicMaterial({
+              color: 0x1677ff,
+              transparent: true,
+              opacity: 0.18,
+            })
+          );
+          nodeGroup.add(networkLines);
+          scene.add(nodeGroup);
+
+          // 3. Floating 3D Geometric Shapes
+          const shapes = [];
+          const geos = [
+            new THREE.TorusGeometry(0.8, 0.22, 10, 28),
+            new THREE.OctahedronGeometry(0.9),
+            new THREE.BoxGeometry(1.05, 1.05, 1.05),
+            new THREE.TetrahedronGeometry(0.9),
+          ];
+
+          for (let i = 0; i < 16; i++) {
+            const s = wire(
+              geos[i % geos.length],
+              i % 2 ? 0x0b1f4d : 0x1677ff,
+              0.25
+            );
+            s.position.set(
+              (Math.random() - 0.5) * 28,
+              (Math.random() - 0.5) * 18,
+              (Math.random() - 0.5) * 10 - 2
+            );
+            s.userData = {
+              baseY: s.position.y,
+              speed: 0.45 + Math.random() * 0.8,
+              phase: Math.random() * Math.PI * 2,
+            };
+            shapes.push(s);
+            scene.add(s);
+          }
+
+          // 4. 3D Flowing Wave Particle Field
+          const waveCols = 42;
+          const waveRows = 28;
+          const particleCount = waveCols * waveRows;
+          const wavePositions = new Float32Array(particleCount * 3);
+          let ptr = 0;
+          for (let ix = 0; ix < waveCols; ix++) {
+            for (let iz = 0; iz < waveRows; iz++) {
+              wavePositions[ptr++] = (ix - waveCols / 2) * 0.95;
+              wavePositions[ptr++] = -6.5;
+              wavePositions[ptr++] = (iz - waveRows / 2) * 0.95 - 2;
+            }
+          }
+          const waveGeo = new THREE.BufferGeometry();
+          waveGeo.setAttribute(
+            "position",
+            new THREE.BufferAttribute(wavePositions, 3)
+          );
+          const waveParticles = new THREE.Points(
+            waveGeo,
+            new THREE.PointsMaterial({
+              color: 0x1677ff,
+              size: 0.09,
+              transparent: true,
+              opacity: 0.55,
+            })
+          );
+          scene.add(waveParticles);
+
+          // 5. Ambient Space Dust Particles
+          const starPositions = new Float32Array(900 * 3);
+          for (let i = 0; i < starPositions.length; i++) {
+            starPositions[i] = (Math.random() - 0.5) * 42;
+          }
+          const starGeo = new THREE.BufferGeometry();
+          starGeo.setAttribute(
+            "position",
+            new THREE.BufferAttribute(starPositions, 3)
+          );
+          const stars = new THREE.Points(
+            starGeo,
+            new THREE.PointsMaterial({
+              color: 0x0b1f4d,
+              size: 0.07,
+              transparent: true,
+              opacity: 0.32,
+            })
+          );
+          scene.add(stars);
+
+          // Pointer, Touch, Scroll & Click Pulse Reactivity
+          let mx = 0;
+          let my = 0;
+          let scrollRatio = 0;
+          let pulseEnergy = 0;
+
+          const setPointer = (clientX, clientY) => {
+            mx = clientX / window.innerWidth - 0.5;
+            my = clientY / window.innerHeight - 0.5;
+          };
+
+          window.addEventListener("pointermove", (e) => setPointer(e.clientX, e.clientY), {
+            passive: true,
+          });
+          window.addEventListener(
+            "touchmove",
+            (e) => {
+              if (e.touches && e.touches[0]) {
+                setPointer(e.touches[0].clientX, e.touches[0].clientY);
+              }
+            },
+            { passive: true }
+          );
+
+          window.addEventListener(
+            "pointerdown",
+            () => {
+              pulseEnergy = 1;
+            },
+            { passive: true }
+          );
+
+          const updateScroll = () => {
+            const max = Math.max(
+              1,
+              document.documentElement.scrollHeight - window.innerHeight
+            );
+            scrollRatio = window.scrollY / max;
+          };
+          window.addEventListener("scroll", updateScroll, { passive: true });
+          updateScroll();
+
+          const resize = () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+          };
+          window.addEventListener("resize", resize);
+          resize();
+
+          const animate = (tMs = 0) => {
+            requestAnimationFrame(animate);
+            const s = tMs * 0.001;
+            pulseEnergy *= 0.94;
+
+            const scalePulse = 1 + pulseEnergy * 0.12;
+            coreGroup.scale.setScalar(scalePulse);
+
+            outerGlobe.rotation.set(
+              s * 0.09 + scrollRatio * 0.8,
+              s * 0.15 + scrollRatio * Math.PI * 1.4,
+              0
+            );
+            innerCore.rotation.set(
+              -s * 0.14 - scrollRatio * 0.6,
+              -s * 0.2,
+              s * 0.08
+            );
+            ring1.rotation.z = s * 0.22 + pulseEnergy * 0.6;
+            ring2.rotation.z = -s * 0.18 - scrollRatio * 1.1;
+
+            // Update orbiting nodes & dynamic connection lines
+            for (let i = 0; i < nodeCount; i++) {
+              const n = nodes[i];
+              const th = n.userData.theta + s * n.userData.speedTheta + scrollRatio * 1.2;
+              const ph = n.userData.phi + Math.sin(s * 0.4 + i) * 0.18;
+              const r = n.userData.radius + pulseEnergy * 0.8;
+              n.position.set(
+                r * Math.sin(ph) * Math.cos(th),
+                r * Math.cos(ph),
+                r * Math.sin(ph) * Math.sin(th)
+              );
+            }
+
+            let lineIdx = 0;
+            const posAttr = lineGeo.attributes.position;
+            const maxDistSq = 3.9 * 3.9;
+            for (let i = 0; i < nodeCount; i++) {
+              const a = nodes[i].position;
+              for (let j = i + 1; j < nodeCount; j++) {
+                const b = nodes[j].position;
+                const dx = a.x - b.x;
+                const dy = a.y - b.y;
+                const dz = a.z - b.z;
+                if (dx * dx + dy * dy + dz * dz < maxDistSq) {
+                  linePositions[lineIdx++] = a.x;
+                  linePositions[lineIdx++] = a.y;
+                  linePositions[lineIdx++] = a.z;
+                  linePositions[lineIdx++] = b.x;
+                  linePositions[lineIdx++] = b.y;
+                  linePositions[lineIdx++] = b.z;
+                }
+              }
+            }
+            lineGeo.setDrawRange(0, lineIdx / 3);
+            posAttr.needsUpdate = true;
+
+            // Update wave terrain particles
+            const waveAttr = waveGeo.attributes.position;
+            const wArr = waveAttr.array;
+            let wPtr = 0;
+            for (let ix = 0; ix < waveCols; ix++) {
+              for (let iz = 0; iz < waveRows; iz++) {
+                const wx = wArr[wPtr];
+                const wz = wArr[wPtr + 2];
+                wArr[wPtr + 1] =
+                  -6.2 +
+                  Math.sin(wx * 0.35 + s * 1.4) * 0.65 +
+                  Math.cos(wz * 0.35 + s * 1.1) * 0.65 +
+                  scrollRatio * 2.5;
+                wPtr += 3;
+              }
+            }
+            waveAttr.needsUpdate = true;
+
+            // Floating shapes & stars
+            stars.rotation.y = s * 0.03 + scrollRatio * 0.5;
+            shapes.forEach((o) => {
+              o.rotation.x = s * o.userData.speed * 0.38;
+              o.rotation.y = s * o.userData.speed * 0.45 + scrollRatio * 1.1;
+              o.position.y =
+                o.userData.baseY +
+                Math.sin(s * o.userData.speed + o.userData.phase) * 0.75 +
+                scrollRatio * 2.0;
+            });
+
+            // Smooth mouse + scroll camera flight
+            const targetX = mx * 4.6;
+            const targetY = -my * 3.2 - scrollRatio * 1.6;
+            const targetZ = 15 - scrollRatio * 3.0 - pulseEnergy * 0.9;
+
+            camera.position.x += (targetX - camera.position.x) * 0.05;
+            camera.position.y += (targetY - camera.position.y) * 0.05;
+            camera.position.z += (targetZ - camera.position.z) * 0.05;
+            camera.lookAt(0, -scrollRatio * 1.1, 0);
+
+            renderer.render(scene, camera);
+          };
+
+          requestAnimationFrame(animate);
+        } catch (err) {
+          // Fail gracefully if WebGL is unavailable
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

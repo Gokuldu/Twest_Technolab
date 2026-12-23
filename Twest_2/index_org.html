@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- PASTE YOUR GOOGLE VERIFICATION TAG ON THE NEXT LINE -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Twest Technolab | Web, App & Digital Solutions</title>
+    <meta name="description" content="Twest Technolab builds websites, mobile apps, UI/UX design, digital marketing and cloud solutions.">
+    <link rel="canonical" href="https://twesttechnolab.netlify.app/"> <!-- change to your real link -->
+    <link rel="icon" type="image/png" href="Futuristic%20Blue%20Ribbon%20Emblem.png">
+    <style>
+        :root {
+            --dark: #062c30;
+            --teal: #00b8a9;
+            --white: #ffffff;
+            --slate: #263c40;
+            --soft: #cfe8e6;
+            --grad: linear-gradient(90deg, #00b8a9, #ffffff, #00b8a9);
+            --btn: linear-gradient(90deg, #00b8a9, #263c40)
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box }
+        html { scroll-behavior: smooth; background: #031517 }
+        body { font-family: Segoe UI, Arial, sans-serif; color: var(--white); line-height: 1.6; overflow-x: hidden }
+
+        .aurora {
+            position: fixed;
+            inset: -30%;
+            z-index: -2;
+            filter: blur(40px);
+            background: radial-gradient(circle at 25% 30%, rgba(0, 184, 169, .35), transparent 32%),
+                radial-gradient(circle at 75% 35%, rgba(38, 60, 64, .8), transparent 30%),
+                radial-gradient(circle at 50% 75%, rgba(6, 44, 48, .9), transparent 32%);
+            animation: drift 14s ease-in-out infinite alternate
+        }
+
+        #bg, #floor { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none }
+        #bar { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: var(--grad); z-index: 20 }
+
+        header {
+            position: fixed;
+            top: 14px;
+            left: 4%;
+            width: 92%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 8px 24px;
+            border-radius: 18px;
+            background: rgba(6, 44, 48, .8);
+            border: 1px solid rgba(0, 184, 169, .5);
+            backdrop-filter: blur(16px);
+            z-index: 10
+        }
+
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--white); text-decoration: none }
+        .brand img { height: 46px; filter: grayscale(1) sepia(1) hue-rotate(130deg) saturate(3) }
+        nav { display: flex; flex-wrap: wrap; gap: 4px }
+        nav a { padding: 6px 14px; border-radius: 30px; color: var(--white); text-decoration: none; font-weight: 600; font-size: .9rem; transition: .3s }
+        nav a:hover { background: var(--btn) }
+
+        section { padding: 110px 6% 60px; max-width: 1200px; margin: auto }
+        .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px }
+        h1 { font-size: clamp(2.4rem, 5.5vw, 4.6rem); font-weight: 900; line-height: 1.05; animation: rise 1s backwards }
+
+        .grad, h2 {
+            background: var(--grad);
+            background-size: 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 4s linear infinite alternate;
+            filter: drop-shadow(0 0 14px rgba(0, 184, 169, .6))
+        }
+
+        h2 { font-size: 2.4rem; font-weight: 900; text-align: center; margin-bottom: 35px }
+        .typing { font-size: 1.3rem; font-weight: 700; color: var(--teal); min-height: 2.3rem; margin-top: 14px }
+        .typing::after { content: "_" }
+        .hero p { max-width: 500px; margin: 10px 0 28px; color: var(--soft); animation: rise 1s .3s backwards }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 34px;
+            border: 0;
+            border-radius: 14px;
+            background: var(--btn);
+            color: var(--white);
+            font: inherit;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 10px 35px rgba(0, 184, 169, .35);
+            transition: .3s;
+            animation: pulse 2s ease-in-out infinite
+        }
+
+        .btn:hover { transform: translateY(-5px) }
+
+        .stage { height: 440px; perspective: 1000px; cursor: pointer }
+        .world { width: 100%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; transition: transform .2s }
+
+        .logo3d {
+            width: 180px;
+            max-height: 230px;
+            object-fit: contain;
+            filter: grayscale(1) sepia(1) hue-rotate(130deg) saturate(3) drop-shadow(0 0 35px var(--teal));
+            animation: float 6s ease-in-out infinite
+        }
+
+        .ring {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: var(--teal);
+            border-bottom-color: var(--white);
+            animation: spin 5s linear infinite
+        }
+
+        .ring.r2 { width: 340px; height: 340px; --y: 50deg; animation-duration: 8s; animation-direction: reverse }
+
+        .chip {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            padding: 7px 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: .85rem;
+            background: rgba(6, 44, 48, .85);
+            border: 1px solid var(--teal);
+            box-shadow: 0 0 18px rgba(0, 184, 169, .5)
+        }
+
+        /* Cards */
+        @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px }
+
+        .card {
+            position: relative;
+            padding: 30px;
+            text-align: center;
+            border-radius: 22px;
+            border: 2px solid transparent;
+            background: linear-gradient(#062c30, #062c30) padding-box, conic-gradient(from var(--a), #00b8a9, #263c40, #ffffff, #263c40, #00b8a9) border-box;
+            animation: border 4s linear infinite;
+            transition: transform .15s, box-shadow .3s, opacity .8s, rotate .8s, translate .8s
+        }
+
+        .card:hover { box-shadow: 0 0 40px rgba(0, 184, 169, .6) }
+        .card p { color: var(--soft) }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .18), transparent 55%);
+            opacity: 0;
+            transition: opacity .3s
+        }
+
+        .card:hover::after { opacity: 1 }
+
+        .reveal .card { opacity: 0; rotate: y 90deg; translate: 0 60px }
+        .reveal.show .card { opacity: 1; rotate: y 0deg; translate: 0 0 }
+        .reveal.show .card:nth-child(2) { transition-delay: 0s, 0s, .12s, .12s, .12s }
+        .reveal.show .card:nth-child(3) { transition-delay: 0s, 0s, .24s, .24s, .24s }
+        .reveal.show .card:nth-child(4) { transition-delay: 0s, 0s, .36s, .36s, .36s }
+        .reveal.show .card:nth-child(5) { transition-delay: 0s, 0s, .48s, .48s, .48s }
+        .reveal.show .card:nth-child(6) { transition-delay: 0s, 0s, .6s, .6s, .6s }
+
+        /* Animated service illustrations */
+        .art { display: block; width: 100%; height: 160px; margin-bottom: 18px; border-radius: 16px; background: var(--slate) }
+        .art * { transform-box: fill-box; transform-origin: center }
+        .art .t { fill: var(--teal) }
+        .art .w { fill: var(--white) }
+        .art .d { fill: var(--dark) }
+        .art .s { fill: none; stroke: var(--teal); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round }
+
+        .type { transform-origin: left !important; animation: type 3s ease-in-out infinite }
+        .grow { transform-origin: bottom !important; animation: grow 2.4s ease-in-out infinite alternate }
+        .pop { animation: pop 2.4s ease-in-out infinite }
+        .bob { animation: bob 3s ease-in-out infinite }
+        .move { animation: move 4s ease-in-out infinite }
+        .turn { animation: turning 6s linear infinite }
+        .back { animation: turning 4s linear infinite reverse }
+        .draw { stroke-dasharray: 100; animation: draw 3s ease-in-out infinite }
+        .up { animation: up 2s linear infinite }
+
+        @keyframes type { 0% { transform: scaleX(0) } 50%, 90% { transform: scaleX(1) } 100% { transform: scaleX(0) } }
+        @keyframes grow { from { transform: scaleY(.25) } }
+        @keyframes pop { 50% { transform: scale(.6); opacity: .5 } }
+        @keyframes bob { 50% { transform: translateY(-9px) } }
+        @keyframes move { 33% { transform: translate(-55px, -30px) } 66% { transform: translate(-20px, 15px) } }
+        @keyframes turning { to { transform: rotate(360deg) } }
+        @keyframes draw { 0% { stroke-dashoffset: 100 } 60%, 100% { stroke-dashoffset: 0 } }
+        @keyframes up { from { transform: translateY(15px); opacity: 0 } 50% { opacity: 1 } to { transform: translateY(-20px); opacity: 0 } }
+
+        .avatar {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: var(--btn);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            box-shadow: 0 0 25px var(--teal);
+            animation: coin 4s linear infinite
+        }
+
+        /* 3D carousel */
+        .carousel { height: 300px; perspective: 1000px; display: flex; justify-content: center; align-items: center }
+        .ring3d { --r: 230px; position: relative; width: 170px; height: 190px; transform-style: preserve-3d; animation: turn 18s linear infinite }
+        .ring3d:hover { animation-play-state: paused }
+
+        .panel {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            border-radius: 20px;
+            border: 1px solid var(--teal);
+            background: linear-gradient(160deg, rgba(0, 184, 169, .5), rgba(6, 44, 48, .95));
+            box-shadow: 0 0 30px rgba(0, 184, 169, .35);
+            transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--r))
+        }
+
+        .panel b { font-size: 1rem; margin-top: 8px }
+
+        .about { text-align: center; max-width: 800px; margin: auto; font-size: 1.15rem; color: var(--soft) }
+        form { max-width: 600px; margin: auto; display: grid; gap: 14px }
+        input, textarea { width: 100%; padding: 15px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 14px; font: inherit; color: var(--white); background: rgba(38, 60, 64, .75) }
+        input:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 20px rgba(0, 184, 169, .45) }
+        footer { text-align: center; padding: 30px; border-top: 1px solid rgba(0, 184, 169, .3); color: var(--soft) }
+
+        .reveal { opacity: 0; transform: perspective(900px) rotateX(25deg) translateY(70px); transition: 1s }
+        .reveal.show { opacity: 1; transform: none }
+
+        @keyframes drift { to { transform: translate(8%, -6%) rotate(20deg) } }
+        @keyframes shine { to { background-position: 100% } }
+        @keyframes border { to { --a: 360deg } }
+        @keyframes rise { from { opacity: 0; transform: translateY(50px) } }
+        @keyframes pulse { 50% { box-shadow: 0 0 45px var(--teal) } }
+
+        @keyframes coin {
+            50% { transform: translateY(-8px) rotateY(180deg) }
+            100% { transform: rotateY(360deg) }
+        }
+
+        @keyframes turn {
+            from { transform: rotateX(-8deg) rotateY(0) }
+            to { transform: rotateX(-8deg) rotateY(360deg) }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate3d(0, -14px, 20px) rotateY(-35deg) }
+            50% { transform: translate3d(0, 14px, 20px) rotateY(35deg) }
+        }
+
+        @keyframes spin {
+            from { transform: rotateX(72deg) rotateY(var(--y, -20deg)) rotateZ(0) }
+            to { transform: rotateX(72deg) rotateY(var(--y, -20deg)) rotateZ(360deg) }
+        }
+
+        @media(max-width:800px) {
+            header { top: 8px; left: 3%; width: 94%; padding: 8px 14px }
+            nav a { padding: 3px 8px; font-size: .75rem }
+            .hero { grid-template-columns: minmax(0, 1fr); text-align: center; padding-top: 140px }
+            .hero p { margin-inline: auto }
+            .stage { height: 360px; order: -1 }
+            .ring3d { --r: 150px; width: 130px; height: 160px }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="aurora"></div>
+    <canvas id="bg"></canvas>
+    <canvas id="floor"></canvas>
+    <div id="bar"></div>
+
+    <header>
+        <a class="brand" href="#home"><img src="Futuristic%20Blue%20Ribbon%20Emblem.png" alt="logo"><span>Twest
+                Technolab</span></a>
+        <nav><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a
+                href="#process">Process</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div>
+            <h1>We Build<br><span class="grad">Digital Ideas</span><br>Into Reality</h1>
+            <div class="typing" id="typing"></div>
+            <p>Twest Technolab creates websites, apps and digital solutions that help businesses grow.</p>
+            <a class="btn" href="#contact">Get Started</a>
+        </div>
+        <div class="stage" id="stage">
+            <div class="world" id="world">
+                <div class="ring"></div>
+                <div class="ring r2"></div>
+                <img class="logo3d" id="logo3d" src="Futuristic%20Blue%20Ribbon%20Emblem.png" alt="emblem">
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="reveal">
+        <h2>About Us</h2>
+        <p class="about">We are a team of six who love technology and design. We work closely with each client,
+            understand the problem first, and build simple, fast and reliable products.</p>
+    </section>
+
+    <section id="services" class="reveal">
+        <h2>Our Services</h2>
+        <div class="grid">
+            <div class="card">
+                <svg class="art" viewBox="0 0 200 140">
+                    <rect class="d" x="30" y="20" width="140" height="100" rx="10"/>
+                    <circle class="t" cx="42" cy="32" r="3"/><circle class="w" cx="52" cy="32" r="3"/>
+                    <rect class="t type" x="44" y="48" width="80" height="8" rx="4"/>
+                    <rect class="w type" x="44" y="66" width="110" height="8" rx="4" style="animation-delay:.3s"/>
+                    <rect class="t type" x="44" y="84" width="60" height="8" rx="4" style="animation-delay:.6s"/>
+                    <path class="w move" d="M150 90l18 8-8 3-3 8z"/>
+                </svg>
+                <h3>Web Development</h3>
+                <p>Responsive business websites, portals and online stores.</p>
+            </div>
+
+            <div class="card">
+                <svg class="art" viewBox="0 0 200 140">
+                    <g class="bob">
+                        <rect class="d" x="68" y="14" width="64" height="112" rx="12"/>
+                        <rect class="w" x="88" y="20" width="24" height="4" rx="2"/>
+                        <rect class="t pop" x="77" y="34" width="20" height="20" rx="5"/>
+                        <rect class="w pop" x="103" y="34" width="20" height="20" rx="5" style="animation-delay:.3s"/>
+                        <rect class="w pop" x="77" y="62" width="20" height="20" rx="5" style="animation-delay:.6s"/>
+                        <rect class="t pop" x="103" y="62" width="20" height="20" rx="5" style="animation-delay:.9s"/>
+                        <rect class="t" x="77" y="100" width="46" height="12" rx="6"/>
+                    </g>
+                </svg>
+                <h3>App Development</h3>
+                <p>Android and iOS apps that are smooth and easy to use.</p>
+            </div>
+
+            <div class="card">
+                <svg class="art" viewBox="0 0 200 140">
+                    <rect class="d" x="30" y="20" width="140" height="100" rx="10"/>
+                    <circle class="t pop" cx="65" cy="55" r="18"/>
+                    <rect class="w bob" x="95" y="40" width="58" height="30" rx="6"/>
+                    <rect class="t bob" x="47" y="86" width="106" height="20" rx="6" style="animation-delay:.5s"/>
+                    <path class="w move" d="M150 90l18 8-8 3-3 8z"/>
+                </svg>
+                <h3>UI/UX Design</h3>
+                <p>Clean interfaces designed around your users.</p>
+            </div>
+
+            <div class="card">
+                <svg class="art" viewBox="0 0 200 140">
+                    <rect class="t grow" x="42" y="85" width="20" height="35" rx="4"/>
+                    <rect class="d grow" x="74" y="70" width="20" height="50" rx="4" style="animation-delay:.2s"/>
+                    <rect class="t grow" x="106" y="55" width="20" height="65" rx="4" style="animation-delay:.4s"/>
+                    <rect class="d grow" x="138" y="40" width="20" height="80" rx="4" style="animation-delay:.6s"/>
+                    <path class="s draw" pathLength="100" style="stroke:#fff" d="M40 72L78 50L108 56L156 20M140 20H156V36"/>
+                </svg>
+                <h3>Digital Marketing</h3>
+                <p>SEO and social media to bring you more customers.</p>
+            </div>
+
+            <div class="card">
+                <svg class="art" viewBox="0 0 200 140">
+                    <g class="bob">
+                        <circle class="t" cx="75" cy="60" r="22"/><circle class="t" cx="103" cy="48" r="30"/>
+                        <circle class="t" cx="130" cy="62" r="20"/><rect class="t" x="75" y="55" width="55" height="27"/>
+                    </g>
+                    <circle class="w up" cx="75" cy="112" r="5"/>
+                    <circle class="w up" cx="102" cy="112" r="5" style="animation-delay:.6s"/>
+                    <circle class="w up" cx="129" cy="112" r="5" style="animation-delay:1.2s"/>
+                </svg>
+                <h3>Cloud Solutions</h3>
+                <p>Hosting, deployment and secure data backup.</p>
+            </div>
+
+            <div class="card">
+                <svg class="art" viewBox="0 0 200 140">
+                    <g class="turn">
+                        <circle class="s" cx="80" cy="65" r="32" style="stroke-width:12;stroke-dasharray:12.5 12.63"/>
+                        <circle class="s" cx="80" cy="65" r="23" style="stroke-width:10"/>
+                    </g>
+                    <g class="back">
+                        <circle class="s" cx="135" cy="90" r="22" style="stroke:#fff;stroke-width:10;stroke-dasharray:8.6 8.68"/>
+                        <circle class="s" cx="135" cy="90" r="15" style="stroke:#fff;stroke-width:8"/>
+                    </g>
+                </svg>
+                <h3>Support</h3>
+                <p>Updates, fixes and maintenance after launch.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="reveal">
+        <h2>How We Work</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>1. Discover</h3>
+                <p>We learn your goals and needs.</p>
+            </div>
+            <div class="card">
+                <h3>2. Design</h3>
+                <p>We plan the layout and get your approval.</p>
+            </div>
+            <div class="card">
+                <h3>3. Develop</h3>
+                <p>We build and test the product.</p>
+            </div>
+            <div class="card">
+                <h3>4. Deliver</h3>
+                <p>We launch and support you.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="reveal">
+        <h2>Our Team</h2>
+        <div class="grid" id="teamGrid"></div>
+    </section>
+
+    <section>
+        <h2>What We Build</h2>
+        <div class="carousel">
+            <div class="ring3d">
+                <div class="panel" style="--i:0">🌐<b>Websites</b></div>
+                <div class="panel" style="--i:1">📱<b>Apps</b></div>
+                <div class="panel" style="--i:2">🤖<b>AI</b></div>
+                <div class="panel" style="--i:3">⚙️<b>Automation</b></div>
+                <div class="panel" style="--i:4">☁️<b>Cloud</b></div>
+                <div class="panel" style="--i:5">📈<b>Marketing</b></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="reveal">
+        <h2>Contact Us</h2>
+        <form id="form">
+            <input id="userName" placeholder="Your name" required>
+            <input id="email" type="email" placeholder="Your email" required>
+            <textarea id="msg" rows="5" placeholder="Tell us about your project" required></textarea>
+            <button class="btn">Send Message</button>
+        </form>
+    </section>
+
+    <footer>© 2026 Twest Technolab. All rights reserved.</footer>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        const COMPANY_EMAIL = "hello@example.com"; // change to your email
+
+        ["Gokul", "Anadhu", "Alsabith", "Anas", "Basil", "Adith"].forEach(n => {
+            $("teamGrid").innerHTML += `<div class="card"><div class="avatar">${n[0]}</div><h3>${n}</h3><p>Team Member</p></div>`;
+        });
+
+        const io = new IntersectionObserver(list => list.forEach(e => {
+            if (e.isIntersecting) e.target.classList.add("show");
+        }), { threshold: .05 });
+        document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+        // Card tilt and glare
+        document.querySelectorAll(".card").forEach(c => {
+            c.onmousemove = e => {
+                const r = c.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+                c.style.transform = `perspective(700px) rotateX(${(.5 - y) * 18}deg) rotateY(${(x - .5) * 18}deg) scale(1.05)`;
+                c.style.setProperty("--mx", x * 100 + "%");
+                c.style.setProperty("--my", y * 100 + "%");
+            };
+            c.onmouseleave = () => c.style.transform = "";
+        });
+
+        $("form").onsubmit = e => {
+            e.preventDefault();
+            const body = `${$("msg").value}\n\nFrom: ${$("userName").value} (${$("email").value})`;
+            location.href = `mailto:${COMPANY_EMAIL}?subject=Website enquiry&body=${encodeURIComponent(body)}`;
+        };
+
+        addEventListener("scroll", () => {
+            $("bar").style.width = scrollY / (document.body.scrollHeight - innerHeight) * 100 + "%";
+        });
+
+        // Typing text
+        const words = ["Web Development", "Mobile Apps", "UI/UX Design", "Digital Marketing", "Cloud Solutions"];
+        let w = 0, c = 0, step = 1;
+        (function type() {
+            c += step;
+            $("typing").textContent = words[w].slice(0, c);
+            let wait = step > 0 ? 90 : 45;
+            if (c === words[w].length) { step = -1; wait = 1400; }
+            else if (c === 0) { step = 1; w = (w + 1) % words.length; }
+            setTimeout(type, wait);
+        })();
+
+        // Orbiting labels
+        const chips = ["Web Development", "AI Solution", "Automation", "Mobile Application", "Cloud Services", "Digital Marketing"].map(name => {
+            const el = document.createElement("div");
+            el.className = "chip";
+            el.textContent = name;
+            $("world").appendChild(el);
+            return el;
+        });
+        (function orbit(t = 0) {
+            const radius = Math.min(230, $("stage").clientWidth / 2 - 35);
+            chips.forEach((el, i) => {
+                const a = t * .0006 + i * Math.PI * 2 / chips.length;
+                el.style.transform = `translate(-50%,-50%) translate3d(${Math.sin(a) * radius}px,${Math.sin(a) * 60}px,${Math.cos(a) * 160}px)`;
+            });
+            requestAnimationFrame(orbit);
+        })();
+
+        // Mouse, click and logo spin
+        let mx = 0, my = 0, burst = 0;
+        addEventListener("pointermove", e => {
+            mx = e.clientX / innerWidth - .5;
+            my = e.clientY / innerHeight - .5;
+            $("world").style.transform = `rotateY(${mx * 25}deg) rotateX(${-my * 20}deg)`;
+        });
+        addEventListener("pointerdown", () => burst = 1);
+        $("stage").onclick = () => $("logo3d").animate(
+            [{ transform: "rotateY(0) scale(1)" }, { transform: "rotateY(360deg) scale(1.3)" }, { transform: "rotateY(720deg) scale(1)" }],
+            { duration: 1400, easing: "ease-in-out" });
+
+        // Canvas setup
+        const cv = $("bg"), ctx = cv.getContext("2d");
+        const floor = $("floor"), fx = floor.getContext("2d");
+        let W, H;
+        const resize = () => {
+            const d = Math.min(devicePixelRatio || 1, 2);
+            W = innerWidth; H = innerHeight;
+            cv.width = W * d; cv.height = H * d;
+            ctx.setTransform(d, 0, 0, d, 0, 0);
+            floor.width = W; floor.height = H;
+        };
+        addEventListener("resize", resize);
+        resize();
+
+        // 3D morphing particles
+        const N = 900, TAU = Math.PI * 2;
+        const make = fn => Array.from({ length: N }, (_, i) => fn(i, i / N));
+        const shapes = [
+            make((i, f) => { // sphere
+                const y = 1 - 2 * f, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+                return [Math.cos(a) * r, y, Math.sin(a) * r];
+            }),
+            make((i, f) => { // ring
+                const a = f * TAU, b = i * 2.39996, r = 1 + .35 * Math.cos(b);
+                return [Math.cos(a) * r, .35 * Math.sin(b), Math.sin(a) * r];
+            }),
+            make((i, f) => { // DNA helix
+                const a = f * TAU * 4 + (i % 2) * Math.PI;
+                return [Math.cos(a) * .55, f * 2.6 - 1.3, Math.sin(a) * .55];
+            }),
+            make(i => { // cube
+                const p = [Math.random() * 1.7 - .85, Math.random() * 1.7 - .85, Math.random() * 1.7 - .85];
+                p[i % 3] = i % 2 ? .85 : -.85;
+                return p;
+            }),
+            make((i, f) => { // torus knot
+                const a = f * TAU, r = .7 + .3 * Math.cos(3 * a), j = (i % 9 - 4) * .015;
+                return [r * Math.cos(2 * a) + j, .35 * Math.sin(3 * a) + j, r * Math.sin(2 * a)];
+            }),
+            make((i, f) => { // galaxy
+                const r = Math.sqrt(f) * 1.4, a = r * 4 + (i % 3) * TAU / 3;
+                return [Math.cos(a) * r, (Math.random() - .5) * .2, Math.sin(a) * r];
+            })
+        ];
+
+        (function draw(now = 0) {
+            const t = now * .001;
+            const k = Math.floor(t / 5) % shapes.length;
+            const f = Math.min(1, Math.max(0, (t / 5 % 1 - .6) / .4));
+            const m = f * f * (3 - 2 * f);
+            const from = shapes[k], to = shapes[(k + 1) % shapes.length];
+            const top = Math.max(0, 1 - scrollY / H);
+            const cx = W * (.5 + (W > 800 ? .2 * top : 0)), cy = H * .52;
+            const R = Math.min(W, H) * .36;
+            const ay = t * .3 + mx * 2, ax = .35 + my;
+            burst *= .95;
+
+            ctx.clearRect(0, 0, W, H);
+            ctx.globalCompositeOperation = "lighter";
+            for (let i = 0; i < N; i++) {
+                let x = from[i][0] + (to[i][0] - from[i][0]) * m;
+                let y = from[i][1] + (to[i][1] - from[i][1]) * m;
+                let z = from[i][2] + (to[i][2] - from[i][2]) * m;
+                const push = 1 + burst * (i % 7) * .18;
+                x *= push; y *= push; z *= push;
+                const x1 = x * Math.cos(ay) - z * Math.sin(ay), z1 = x * Math.sin(ay) + z * Math.cos(ay);
+                const y1 = y * Math.cos(ax) - z1 * Math.sin(ax), z2 = y * Math.sin(ax) + z1 * Math.cos(ax);
+                const s = 3.5 / (3.5 + z2);
+                const alpha = Math.max(.15, Math.min(.9, s - .45));
+                ctx.fillStyle = i % 5 ? `rgba(0,184,169,${alpha})` : `rgba(255,255,255,${alpha})`;
+                ctx.beginPath();
+                ctx.arc(cx + x1 * R * s, cy + y1 * R * s, 1.8 * s * s, 0, TAU);
+                ctx.fill();
+            }
+            requestAnimationFrame(draw);
+        })();
+
+        // 3D wave floor
+        (function wave(now = 0) {
+            const t = now * .0015;
+            const point = (col, row) => {
+                const x = col - 14, z = 1.5 + row * .5;
+                const y = 1.6 - Math.sin(x * .6 + t) * Math.cos(row * .5 + t) * .35;
+                return [W / 2 + x * .7 * H * .4 / z, H * .62 + y * H * .4 / z];
+            };
+            const line = (count, get) => {
+                fx.beginPath();
+                for (let n = 0; n < count; n++) fx.lineTo(...get(n));
+                fx.stroke();
+            };
+            fx.clearRect(0, 0, W, H);
+            fx.strokeStyle = "rgba(0,184,169,.22)";
+            for (let row = 0; row < 18; row++) line(29, col => point(col, row));
+            for (let col = 0; col < 29; col++) line(18, row => point(col, row));
+            requestAnimationFrame(wave);
+        })();
+    </script>
+</body>
+
+</html>

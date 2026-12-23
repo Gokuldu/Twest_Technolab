@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Twest Technolab | Web, App & Digital Solutions</title>
+    <style>
+        :root {
+            --navy: #0b1f4d;
+            --blue: #1677ff;
+            --soft: #eef5ff
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            color: var(--navy);
+            background: #fff;
+            line-height: 1.6;
+            overflow-x: hidden
+        }
+
+        #bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 14px 6%;
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(10px);
+            z-index: 10
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.2rem
+        }
+
+        .brand img {
+            height: 40px
+        }
+
+        nav a {
+            margin-left: 18px;
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 600;
+            font-size: .95rem
+        }
+
+        nav a:hover {
+            color: var(--blue)
+        }
+
+        section {
+            padding: 100px 6% 60px;
+            max-width: 1200px;
+            margin: auto
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 6vw, 4.2rem);
+            line-height: 1.15
+        }
+
+        h1 span {
+            color: var(--blue)
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 20px 0 30px;
+            font-size: 1.15rem
+        }
+
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 32px;
+            border: 0;
+            border-radius: 40px;
+            background: linear-gradient(135deg, var(--blue), var(--navy));
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(22, 119, 255, .35)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .9);
+            border: 1px solid #dbe8ff;
+            border-radius: 18px;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(11, 31, 77, .08);
+            transition: transform .15s, box-shadow .3s
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 45px rgba(22, 119, 255, .25)
+        }
+
+        .icon {
+            font-size: 2.4rem
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--navy));
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .about {
+            text-align: center;
+            max-width: 800px;
+            margin: auto
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+            display: grid;
+            gap: 14px
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #c9dbff;
+            border-radius: 12px;
+            font: inherit
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid var(--blue)
+        }
+
+        footer {
+            background: var(--navy);
+            color: #fff;
+            text-align: center;
+            padding: 30px
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: .8s
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: none
+        }
+
+        @media(max-width:600px) {
+            nav {
+                width: 100%;
+                margin-top: 8px
+            }
+
+            nav a {
+                margin: 0 12px 0 0;
+                font-size: .85rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg"></canvas>
+
+    <header>
+        <div class="brand"><img src="logo.png" alt="" onerror="this.remove()">Twest Technolab</div>
+        <nav><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a
+                href="#process">Process</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>We Build <span>Digital Ideas</span><br>Into Reality</h1>
+        <p>Twest Technolab creates websites, apps and digital solutions that help businesses grow.</p>
+        <a class="btn" href="#contact">Get Started</a>
+    </section>
+
+    <section id="about" class="reveal">
+        <h2>About Us</h2>
+        <p class="about">We are a team of six who love technology and design. We work closely with each client,
+            understand the problem first, and build simple, fast and reliable products.</p>
+    </section>
+
+    <section id="services" class="reveal">
+        <h2>Our Services</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="icon">🌐</div>
+                <h3>Web Development</h3>
+                <p>Responsive business websites, portals and online stores.</p>
+            </div>
+            <div class="card">
+                <div class="icon">📱</div>
+                <h3>App Development</h3>
+                <p>Android and iOS apps that are smooth and easy to use.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🎨</div>
+                <h3>UI/UX Design</h3>
+                <p>Clean interfaces designed around your users.</p>
+            </div>
+            <div class="card">
+                <div class="icon">📈</div>
+                <h3>Digital Marketing</h3>
+                <p>SEO and social media to bring you more customers.</p>
+            </div>
+            <div class="card">
+                <div class="icon">☁️</div>
+                <h3>Cloud Solutions</h3>
+                <p>Hosting, deployment and secure data backup.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🛠️</div>
+                <h3>Support</h3>
+                <p>Updates, fixes and maintenance after launch.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="reveal">
+        <h2>How We Work</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>1. Discover</h3>
+                <p>We learn your goals and needs.</p>
+            </div>
+            <div class="card">
+                <h3>2. Design</h3>
+                <p>We plan the layout and get your approval.</p>
+            </div>
+            <div class="card">
+                <h3>3. Develop</h3>
+                <p>We build and test the product.</p>
+            </div>
+            <div class="card">
+                <h3>4. Deliver</h3>
+                <p>We launch and support you.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="reveal">
+        <h2>Our Team</h2>
+        <div class="grid" id="teamGrid"></div>
+    </section>
+
+    <section id="contact" class="reveal">
+        <h2>Contact Us</h2>
+        <form id="form">
+            <input id="name" placeholder="Your name" required>
+            <input id="email" type="email" placeholder="Your email" required>
+            <textarea id="msg" rows="5" placeholder="Tell us about your project" required></textarea>
+            <button class="btn">Send Message</button>
+        </form>
+    </section>
+
+    <footer>© <span id="year"></span> Twest Technolab. All rights reserved.</footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        const COMPANY_EMAIL = "hello@example.com"; // change to your email
+
+        // Team cards
+        ["Gokul", "Anadhu", "Alsabith", "Anas", "Basil", "Adith"].forEach(n => {
+            teamGrid.innerHTML += `<div class="card"><div class="avatar">${n[0]}</div><h3>${n}</h3><p>Team Member</p></div>`;
+        });
+        year.textContent = new Date().getFullYear();
+
+        // Scroll reveal
+        const io = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) e.target.classList.add("show");
+        }), {threshold: .05});
+        document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+        // 3D card tilt
+        document.querySelectorAll(".card").forEach(c => {
+            c.addEventListener("mousemove", e => {
+                const r = c.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+                c.style.transform = `perspective(700px) rotateX(${-y * 14}deg) rotateY(${x * 14}deg) scale(1.03)`;
+            });
+            c.addEventListener("mouseleave", () => c.style.transform = "");
+        });
+
+        // Contact form opens the visitor's email app
+        form.addEventListener("submit", e => {
+            e.preventDefault();
+            const body = `${msg.value}\n\nFrom: ${document.getElementById("name").value} (${email.value})`;
+            location.href = `mailto:${COMPANY_EMAIL}?subject=Website enquiry&body=${encodeURIComponent(body)}`;
+        });
+
+        // 3D background
+        if (window.THREE) {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, .1, 100);
+            camera.position.z = 14;
+            const renderer = new THREE.WebGLRenderer({canvas: bg, antialias: true, alpha: true});
+            renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+            const wire = (geo, color, opacity) => new THREE.Mesh(geo,
+                new THREE.MeshBasicMaterial({color, wireframe: true, transparent: true, opacity}));
+
+            const globe = wire(new THREE.IcosahedronGeometry(5, 2), 0x1677ff, .18);
+            scene.add(globe);
+
+            const shapes = [];
+            const geos = [new THREE.TorusGeometry(.8, .25, 10, 30), new THREE.OctahedronGeometry(.9), new THREE.BoxGeometry(1, 1, 1)];
+            for (let i = 0; i < 14; i++) {
+                const s = wire(geos[i % 3], i % 2 ? 0x0b1f4d : 0x1677ff, .3);
+                s.position.set((Math.random() - .5) * 28, (Math.random() - .5) * 16, (Math.random() - .5) * 8 - 2);
+                s.userData = {y: s.position.y, speed: .5 + Math.random()};
+                shapes.push(s); scene.add(s);
+            }
+
+            const pos = new Float32Array(1500 * 3).map(() => (Math.random() - .5) * 40);
+            const pg = new THREE.BufferGeometry();
+            pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+            const stars = new THREE.Points(pg, new THREE.PointsMaterial({color: 0x1677ff, size: .07}));
+            scene.add(stars);
+
+            let mx = 0, my = 0;
+            addEventListener("pointermove", e => {mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;});
+            const resize = () => {
+                renderer.setSize(innerWidth, innerHeight);
+                camera.aspect = innerWidth / innerHeight;
+                camera.updateProjectionMatrix();
+            };
+            addEventListener("resize", resize); resize();
+
+            (function animate(t = 0) {
+                requestAnimationFrame(animate);
+                const s = t * .001;
+                globe.rotation.set(s * .1, s * .15, 0);
+                stars.rotation.y = s * .03;
+                shapes.forEach(o => {
+                    o.rotation.x = o.rotation.y = s * o.userData.speed * .4;
+                    o.position.y = o.userData.y + Math.sin(s * o.userData.speed) * .7;
+                });
+                camera.position.x += (mx * 4 - camera.position.x) * .04;
+                camera.position.y += (-my * 3 - camera.position.y) * .04;
+                camera.lookAt(0, 0, 0);
+                renderer.render(scene, camera);
+            })();
+        }
+    </script>
+</body>
+
+</html>
